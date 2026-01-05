@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "https://hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- 1) JDBC Driver -->
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <!-- 2) Database URL -->
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/wareops_lite?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC
+        </property>
+
+        <!-- 3) DB Credentials -->
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">Sharvan@01</property>
+
+        <!-- 4) Hibernate Dialect -->
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQLDialect
+        </property>
+
+        <!-- 5) Debug -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- 6) Tables already created -->
+        <property name="hibernate.hbm2ddl.auto">none</property>
+
+        <!-- ================= ENTITY MAPPINGS ================= -->
+
+        <mapping class="com.klu.wareops.entity.Warehouse"/>
+        <mapping class="com.klu.wareops.entity.Supplier"/>
+        <mapping class="com.klu.wareops.entity.Customer"/>
+        <mapping class="com.klu.wareops.entity.Product"/>
+        <mapping class="com.klu.wareops.entity.Bin"/>
+        <mapping class="com.klu.wareops.entity.PurchaseReceipt"/>
+        <mapping class="com.klu.wareops.entity.PurchaseItem"/>
+        <mapping class="com.klu.wareops.entity.StockLedger"/>
+        <mapping class="com.klu.wareops.entity.SalesOrder"/>
+        <mapping class="com.klu.wareops.entity.OrderItem"/>
+        <mapping class="com.klu.wareops.entity.Dispatch"/>
+        <mapping class="com.klu.wareops.entity.ReturnLog"/>
+
+    </session-factory>
+</hibernate-configuration>
